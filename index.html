@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Mini App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background: #0f172a; color: #fff; padding: 20px; margin: 0; }
+        .container { max-width: 600px; margin: 0 auto; background: #1e293b; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        h1 { text-align: center; color: #38bdf8; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        textarea, select { width: 100%; padding: 10px; margin-top: 5px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; box-sizing: border-box; }
+        button { width: 100%; margin-top: 20px; padding: 12px; background: #38bdf8; color: #0f172a; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; }
+        button:hover { background: #0ea5e9; }
+        #result { margin-top: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI Video Generator</h1>
+        <label for="prompt">Video uchun matn (Prompt):</label>
+        <textarea id="prompt" rows="4" placeholder="Masalan: Kosmosda uchib yurgan mushuk..."></textarea>
+        
+        <label for="style">Video Uslubi:</label>
+        <select id="style">
+            <option value="cinematic">Kino (Cinematic)</option>
+            <option value="animation">Multfilm (Animation)</option>
+            <option value="realistic">Realistik (Realistic)</option>
+        </select>
+        
+        <button onclick="generateVideo()">Videoni yaratish</button>
+        
+        <div id="result"></div>
+    </div>
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+        function generateVideo() {
+            let prompt = document.getElementById('prompt').value;
+            if(!prompt) {
+                alert('Iltimos, matn kiriting!');
+                return;
+            }
+            document.getElementById('result').innerHTML = '<p style="color: #38bdf8;">Video generatsiya qilinmoqda, iltimos kuting...</p>';
+            setTimeout(() => {
+                document.getElementById('result').innerHTML = '<p style="color: #4ade80;">Video tayyor! (Demo)</p><video width="100%" controls style="border-radius:8px; margin-top:10px;"><source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">Brauzeringiz videoni qoʻllab-quvvatlamaydi.</video>';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
